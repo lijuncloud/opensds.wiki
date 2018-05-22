@@ -39,6 +39,20 @@
            portal: 10.10.3.156,3260] successful.
 ### 查看磁盘信息
     使用fdisk -l命令查询已经挂载到系统中的盘符
-    * fdisk -l|grep Disk
-       参考：https://blog.csdn.net/u012627502/article/details/42239429
-   
+    fdisk -l|grep Disk  
+
+    部分结果信息(/dev/sdb即为连接的iscsi存储设备)：
+    Disk /dev/mapper/ubuntu--vg-root: 102.1 GiB, 109592969216 bytes, 214048768 sectors
+    Disk /dev/mapper/ubuntu--vg-swap_1: 8 GiB, 8589934592 bytes, 16777216 sectors
+    Disk /dev/mapper/cryptswap1: 8 GiB, 8589410304 bytes, 16776192 sectors
+    Disk /dev/mapper/opensds--volumes--default-volume--d16a3414--efb9--4d69--b73d--0b8b2c881f18: 1 GiB, 1073741824 bytes, 
+         2097152 sectors
+    Disk /dev/mapper/opensds--volumes--default-volume--d3a3059d--7e31--4093--8c44--391528e748b0: 1 GiB, 1073741824 bytes, 
+         2097152 sectors
+    Disk /dev/sdb: 1 GiB, 1073741824 bytes, 2097152 sect
+
+### 登出节点
+    iscsiadm -m node –T iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0 -p 10.10.3.156:3260 –u
+
+# 参考信息
+     Linux——iscsiadm基本用法：https://blog.csdn.net/u012627502/article/details/42239429
