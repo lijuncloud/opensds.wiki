@@ -8,7 +8,8 @@
    (gcc version 5.4.0 20160609 (Ubuntu 5.4.0-6ubuntu1~16.04.4) ) #83-Ubuntu SMP Wed Jan 18 14:10:15 UTC 2017
 ## iscsiadm基本用法
    ### 安装chkconfig
-       chkconfig命令属于readhat第linux系统的命令,如果系统属debina系如ubuntu是没有这个命令的,如果系统属于readhat系（如centos）还是没有这个命令，因此需要单独安装
+        chkconfig命令属于readhat第linux系统的命令,如果系统属debina系如ubuntu是没有这个命令的,
+       如果系统属于readhat系（如centos）还是没有这个命令，因此需要单独安装
        1. 安装 sysv-rc-conf
           sudo apt install sysv-rc-conf
        2.链接 chkconfig
