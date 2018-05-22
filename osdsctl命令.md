@@ -92,3 +92,30 @@
       "metadata":{"lvPath":"/dev/opensds-volumes-default/volume-1bac6dff-32f5-4561-9723-2f7e584af1f4"},"AttachStatus":""
     }
 ]
+
+##Volume Attachment
+### Create Volume Attachment
+    osdsctl  volume attachment create '{"volumeId":"d16a3414-efb9-4d69-b73d-0b8b2c881f18"}'
+    +----------------+--------------------------------------+
+| Property       | Value                                |
++----------------+--------------------------------------+
+| Id             | 65257ad1-8927-4c18-9095-7838ade47ebc |
+| CreatedAt      | 2018-05-22T11:21:25                  |
+| UpdatedAt      |                                      |
+| TenantId       | ef305038-cd12-4f3b-90bd-0612f83e14ee |
+| UserId         |                                      |
+| VolumeId       | d16a3414-efb9-4d69-b73d-0b8b2c881f18 |
+| Mountpoint     |                                      |
+| Status         | creating                             |
+| HostInfo       | {}                                   |
+| ConnectionInfo | {                                    |
+|                |  "data": {                           |
+|                |   "attachment": "attachment"         |
+|                |  },                                  |
+|                |  "additionalProperties": {           |
+|                |   "attachment": "attachment"         |
+|                |  }                                   |
+|                | }                                    |
++----------------+--------------------------------------+
+
+    
