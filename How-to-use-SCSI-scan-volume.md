@@ -1,0 +1,2 @@
+after create attachment && delete attachment,we should check the volume if attachment/desattachment success,we can't just judge it by the result of API,Now ,I'll tell you how to use SCSI scan the volume to check the volume is operate success.
+  
