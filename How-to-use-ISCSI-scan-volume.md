@@ -16,5 +16,26 @@
           cp /usr/sbin/sysv-rc-conf /usr/sbin/chkconfig
        3.测试-执行 chkconfig 命令
          chkconfig
-        
+   ### iscsiadm操作
+       1、发现目标
+          默认情况下，iscsi发起方和目标方之间通过端口3260连接。我虚拟机的IP是10.10.3.156，运行下列命令：
+            chkconfig iscsi on
+            chkconfig iscsi --list （查看ISCSI启动状态）
+            iscsiadm -m discovery -t sendtargets -p 10.10.3.156:3260(可以不带IP)
+          执行结果（我已经创建了两个attachment,最后为卷ID）:
+            10.10.3.156:3260,1 iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0
+            10.10.3.156:3260,1 iqn.2017-10.io.opensds:d16a3414-efb9-4d69-b73d-0b8b2c881f18
+          此时找到并拥有了两个目标（target）：10.10.3.156:3260,1 iqn.2017-10.io.opensds:raid 被发现的目标也叫做节点
+       2.登入节点
+          以上面被发现的目标为例：
+          iscsiadm -m node –T 10.10.3.156:3260,1 iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0 -l
+          注意:
+          如果要在系统启动时自动登入：
+          iscsiadm -m node –T iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0 -p 10.10.3.156:3260 --op update -n node.startup -v automatic
+          执行结果:
+           Logging in to [iface: default, target: iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0, 
+           portal: 10.10.3.156,3260] (multiple)
+           Login to [iface: default, target: iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0, 
+           portal: 10.10.3.156,3260] successful.
+       参考：https://blog.csdn.net/u012627502/article/details/42239429
    
