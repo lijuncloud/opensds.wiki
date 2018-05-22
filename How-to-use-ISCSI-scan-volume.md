@@ -7,17 +7,17 @@
    Linux version 4.4.0-62-generic (buildd@lcy01-30) 
    (gcc version 5.4.0 20160609 (Ubuntu 5.4.0-6ubuntu1~16.04.4) ) #83-Ubuntu SMP Wed Jan 18 14:10:15 UTC 2017
 #  iscsiadm基本用法
-   ##  安装chkconfig
+##  安装chkconfig
         chkconfig命令属于readhat第linux系统的命令,如果系统属debina系如ubuntu是没有这个命令的,
        如果系统属于readhat系（如centos）还是没有这个命令，因此需要单独安装
 ### 安装 sysv-rc-conf
           sudo apt install sysv-rc-conf
-       ### 链接 chkconfig
+### 链接 chkconfig
           cp /usr/sbin/sysv-rc-conf /usr/sbin/chkconfig
-       ### 测试-执行 chkconfig 命令
+### 测试-执行 chkconfig 命令
          chkconfig
    ##  iscsiadm操作
-       ### 发现目标
+### 发现目标
           默认情况下，iscsi发起方和目标方之间通过端口3260连接。我虚拟机的IP是10.10.3.156，运行下列命令：
             chkconfig iscsi on
             chkconfig iscsi --list （查看ISCSI启动状态）
@@ -26,7 +26,7 @@
             10.10.3.156:3260,1 iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0
             10.10.3.156:3260,1 iqn.2017-10.io.opensds:d16a3414-efb9-4d69-b73d-0b8b2c881f18
           此时找到并拥有了两个目标（target）：10.10.3.156:3260,1 iqn.2017-10.io.opensds:raid 被发现的目标也叫做节点
-       ### 登入目标节点
+### 登入目标节点
           以上面被发现的目标为例：
           iscsiadm -m node –T 10.10.3.156:3260,1 iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0 -l
           注意:
