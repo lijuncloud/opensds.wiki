@@ -13,7 +13,7 @@
 ### install sysv-rc-conf
           sudo apt install sysv-rc-conf
     uninstall:
-         sudo update-rc.d sysv-rc-conf remove
+         sudo apt autoremove sysv-rc-conf
 ### link chkconfig
           cp /usr/sbin/sysv-rc-conf /usr/sbin/chkconfig
 ### test-action chkconfig command
