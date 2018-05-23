@@ -29,7 +29,7 @@
             10.10.3.156:3260,1 iqn.2017-10.io.opensds:d16a3414-efb9-4d69-b73d-0b8b2c881f18
           此时找到并拥有了两个目标（target）：10.10.3.156:3260,1 iqn.2017-10.io.opensds:raid 被发现的目标也叫做节点
 ### Login the target
-          以上面被发现的目标为例：
+          For Example above：
           iscsiadm -m node –T 10.10.3.156:3260,1 iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0 -l
           注意:
           如果要在系统启动时自动登入：
