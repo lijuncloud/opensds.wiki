@@ -57,6 +57,8 @@
 
 ### Login out the Target
     iscsiadm -m node –T iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0 -p 10.10.3.156:3260 -u
+    or
+    iscsiadm -m node –T 10.10.3.156:3260,1 iqn.2017-10.io.opensds:d3a3059d-7e31-4093-8c44-391528e748b0 -u
 
 # refer info
      Linux——iscsiadm基本用法：https://blog.csdn.net/u012627502/article/details/42239429
