@@ -92,6 +92,11 @@
       "metadata":{"lvPath":"/dev/opensds-volumes-default/volume-1bac6dff-32f5-4561-9723-2f7e584af1f4"},"AttachStatus":""
     }
 ]
+## Create volume snapshot
+    osdsctl volume snapshot create $volumeID --name=xxx --description=xxx
+    
+ for exam:
+    osdsctl volume snapshot create de357f40-fc6c-4da2-b9eb-f4f673bdbeb8 --name=snapshot01
 
 ##Volume Attachment
 ### Create Volume Attachment
