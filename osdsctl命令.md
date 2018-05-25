@@ -96,31 +96,48 @@
     osdsctl volume snapshot create $volumeID --name=xxx --description=xxx
     
  for exam:
-    osdsctl volume snapshot create de357f40-fc6c-4da2-b9eb-f4f673bdbeb8 --name=snapshot01
+    osdsctl volume snapshot create 8701d325-8be0-4a78-ba8e-971964c650b6 --name=flowsnap
+    response:
+    {
+        "id": "ba0e2168-0d04-4f2b-935f-8a5839d3b4bb",
+        "createdAt": "2018-05-25T15:18:48",
+        "updatedAt": "",
+        "tenantId": "ef305038-cd12-4f3b-90bd-0612f83e14ee",
+        "name": "flowsnap",
+        "description": "snapdesc",
+        "size": 2,
+        "status": "creating",
+        "volumeId": "8701d325-8be0-4a78-ba8e-971964c650b6",
+        "metadata": {
+                "lvPath": "/dev/opensds-volumes-default/volume-8701d325-8be0-4a78-ba8e-971964c650b6"
+        }
+     }
+
 
 ##Volume Attachment
 ### Create Volume Attachment
-    osdsctl  volume attachment create '{"volumeId":"d16a3414-efb9-4d69-b73d-0b8b2c881f18"}'
-    +----------------+--------------------------------------+
-| Property       | Value                                |
-+----------------+--------------------------------------+
-| Id             | 65257ad1-8927-4c18-9095-7838ade47ebc |
-| CreatedAt      | 2018-05-22T11:21:25                  |
-| UpdatedAt      |                                      |
-| TenantId       | ef305038-cd12-4f3b-90bd-0612f83e14ee |
-| UserId         |                                      |
-| VolumeId       | d16a3414-efb9-4d69-b73d-0b8b2c881f18 |
-| Mountpoint     |                                      |
-| Status         | creating                             |
-| HostInfo       | {}                                   |
-| ConnectionInfo | {                                    |
-|                |  "data": {                           |
-|                |   "attachment": "attachment"         |
-|                |  },                                  |
-|                |  "additionalProperties": {           |
-|                |   "attachment": "attachment"         |
-|                |  }                                   |
-|                | }                                    |
-+----------------+--------------------------------------+
+    osdsctl  volume attachment create '{"volumeId":"8701d325-8be0-4a78-ba8e-971964c650b6"}'
+    response:
+   {
+        "id": "1f3e090a-6163-4029-a8f6-bac9c363c2dd",
+        "createdAt": "2018-05-25T15:18:48",
+        "updatedAt": "",
+        "tenantId": "ef305038-cd12-4f3b-90bd-0612f83e14ee",
+        "volumeId": "8701d325-8be0-4a78-ba8e-971964c650b6",
+        "status": "creating",
+        "metadata": {
+                "lvPath": "/dev/opensds-volumes-default/volume-8701d325-8be0-4a78-ba8e-971964c650b6"
+        },
+        "hostInfo": {},
+        "connectionInfo": {
+                "data": {
+                        "attachment": "attachment"
+                },
+                "additionalProperties": {
+                        "attachment": "attachment"
+                }
+        }
+}
+
 
     
