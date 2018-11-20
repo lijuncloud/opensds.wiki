@@ -10,6 +10,7 @@
         "name": "default",
         "description": "default policy"
    }
+osdsctl profile create '{"name":"default","Extras":{"CustomProperties['name']":"ssd"}}'
 ### List profile
      osdsctl profile list
      API response:
